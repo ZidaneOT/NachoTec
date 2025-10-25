@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LeeConmigo – Letra P</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background-color: #e8f5e9;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+    #actividad-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .opcion, .sintexto {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      font-size: 2.5rem;
+      margin: 12px;
+      border: 3px solid #2e7d32;
+      border-radius: 16px;
+      cursor: pointer;
+      background: #c8e6c9;
+      line-height: 80px;
+      transition: all 0.2s;
+    }
+    .opcion:hover, .sintexto:hover {
+      background: #a5d6a7;
+      transform: scale(1.05);
+    }
+    .correcta {
+      border-color: #388e3c !important;
+      background: #c8e6c9 !important;
+    }
+    .boton {
+      margin-top: 12px;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .boton:hover {
+      background: #1b5e20;
+    }
+    .oculta {
+      display: none;
+    }
+    .feedback {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      min-height: 30px;
+      color: #2e7d32;
+    }
+    .imagen-palabra {
+      display: inline-block;
+      width: 100px;
+      height: 100px;
+      margin: 15px;
+      border: 2px solid #bdbdbd;
+      border-radius: 12px;
+      background: #f5f5f5;
+      font-size: 1.5rem;
+      line-height: 100px;
+    }
+    textarea {
+      width: 90%;
+      max-width: 500px;
+      height: 80px;
+      font-size: 1.4rem;
+      padding: 10px;
+      margin: 15px 0;
+      border: 2px solid #2e7d32;
+      border-radius: 10px;
+    }
+    .palabra-audio {
+      padding: 5px 10px;
+      margin: 0 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #e8f5e9;
+    }
+    .palabra-audio:hover {
+      background: #c8e6c9;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 Letra P</h1>
+  <div id="actividad-container">
+    <!-- Menú principal -->
+    <div id="menu-inicial">
+      <p>Selecciona una actividad:</p><br>
+      <button class="boton" onclick="iniciarActividad('conoce')">1. Conoce la letra</button><br><br>
+      <button class="boton" onclick="iniciarActividad('sonido')">2. Aprende su sonido</button><br><br>
+      <button class="boton" onclick="iniciarActividad('silabas')">3. Une con vocales</button><br><br>
+      <button class="boton" onclick="iniciarActividad('palabras')">4. Repite palabras</button><br><br>
+      <button class="boton" onclick="iniciarActividad('forma')">5. Forma palabras</button><br><br>
+      <button class="boton" onclick="iniciarActividad('escribe')">6. Transcribe oración</button><br><br>
+      <button class="boton" onclick="iniciarActividad('lee')">7. Lee una oración</button>
+    </div>
+
+    <!-- Plantilla reutilizable -->
+    <div id="plantilla-actividad" class="oculta">
+      <h2 id="titulo-actividad"></h2>
+      <div id="contenido-actividad"></div>
+      <div class="feedback" id="feedback-actividad"></div>
+      <br>
+      <button class="boton" onclick="volverAlMenu()">← Regresar al menú</button>
+    </div>
+  </div>
+
+  <script>
+    function reproducirAudio(ruta) {
+      if (!ruta) return;
+      const audio = new Audio(ruta);
+      audio.play().catch(e => console.warn("Audio no disponible:", ruta));
+    }
+
+    function mostrarActividad(titulo, contenidoHTML, audioInicio = null) {
+      document.getElementById("menu-inicial").classList.add("oculta");
+      document.getElementById("plantilla-actividad").classList.remove("oculta");
+      document.getElementById("titulo-actividad").textContent = titulo;
+      document.getElementById("contenido-actividad").innerHTML = contenidoHTML;
+      document.getElementById("feedback-actividad").textContent = "";
+      if (audioInicio) reproducirAudio(audioInicio);
+    }
+
+    function volverAlMenu() {
+      document.getElementById("plantilla-actividad").classList.add("oculta");
+      document.getElementById("menu-inicial").classList.remove("oculta");
+    }
+
+    // --- Actividad 1: Conoce la letra ---
+    function actividadConoce() {
+      const html = `
+        <div style="margin: 20px;">
+          <div class="opcion" style="font-size: 3rem;">P</div>
+          <div class="opcion" style="font-size: 3rem;">p</div>
+        </div>
+        <p style="margin-top:15px;">Escucha cómo se llama esta letra.</p>
+      `;
+      mostrarActividad("Conoce la letra", html, "audios/p_conoce.mp3");
+    }
+
+    // --- Actividad 2: Sonido ---
+    function actividadSonido() {
+      const opciones = [
+        { texto: "ppp", correcta: true },
+        { texto: "mmm", correcta: false },
+        { texto: "sss", correcta: false }
+      ].sort(() => Math.random() - 0.5);
+
+      let html = '<p>Escucha y elige el sonido de la P:</p><div style="margin: 20px;">';
+      opciones.forEach(op => {
+        html += `<div class="opcion" onclick="evaluarSonido(${op.correcta})">${op.texto}</div>`;
+      });
+      html += '</div>';
+      mostrarActividad("Aprende su sonido", html, "audios/p_instruccion_sonido.mp3");
+    }
+
+    function evaluarSonido(esCorrecto) {
+      const fb = document.getElementById("feedback-actividad");
+      if (esCorrecto) {
+        reproducirAudio("audios/bien_hecho.mp3");
+        fb.textContent = "¡Correcto! Ese es el sonido de la P.";
+      } else {
+        reproducirAudio("audios/intentalo_otro.mp3");
+        fb.textContent = "No, ese no es el sonido de la P.";
+      }
+    }
+
+    // --- Actividad 3: Sílabas ---
+    const SILABAS_P = ["pa", "pe", "pi", "po", "pu"];
+    let silabaActual = null;
+
+    function actividadSilabas() {
+      silabaActual = SILABAS_P[Math.floor(Math.random() * SILABAS_P.length)];
+      const otras = SILABAS_P.filter(s => s !== silabaActual).slice(0, 2);
+      const opts = [silabaActual, ...otras].sort(() => Math.random() - 0.5);
+
+      let html = `<p>¿Qué sílaba escuchaste?</p><div style="margin: 20px;">`;
+      opts.forEach(s => {
+        html += `<div class="opcion" onclick="evaluarSilaba('${s}')">${s}</div>`;
+      });
+      html += `</div><button class="boton" onclick="actividadSilabas()">Otra sílaba</button>`;
+
+      mostrarActividad("Une la letra con las vocales", html);
+      reproducirAudio(`audios/p_${silabaActual}.mp3`);
+    }
+
+    function evaluarSilaba(sel) {
+      const fb = document.getElementById("feedback-actividad");
+      if (sel === silabaActual) {
+        reproducirAudio("audios/bien_hecho.mp3");
+        fb.textContent = "¡Muy bien!";
+      } else {
+        reproducirAudio("audios/intentalo_otro.mp3");
+        fb.textContent = "Inténtalo otra vez.";
+      }
+    }
+
+    // --- Actividad 4: Palabras ---
+    function actividadPalabras() {
+      const palabras = [
+        { palabra: "pan", emoji: "🍞", audio: "audios/p_pan.mp3" },
+        { palabra: "pato", emoji: "🦆", audio: "audios/p_pato.mp3" },
+        { palabra: "papa", emoji: "🥔", audio: "audios/p_papa.mp3" },
+        { palabra: "pelo", emoji: "💇‍♂️", audio: "audios/p_pelo.mp3" },
+        { palabra: "pila", emoji: "🔋", audio: "audios/p_pila.mp3" }
+      ];
+
+      let html = '<div id="palabras-contenedor" style="margin: 20px;">';
+      palabras.forEach((p, i) => {
+        html += `
+          <div class="item-palabra" data-audio="${p.audio}" style="display:inline-block; margin:15px; cursor:pointer;">
+            <div class="imagen-palabra">${p.emoji}</div>
+            <div style="font-size:1.4rem; margin-top:8px;">${p.palabra}</div>
+          </div>
+        `;
+      });
+      html += '</div>';
+
+      mostrarActividad("Repite palabras simples", html, "audios/p_instruccion_palabras.mp3");
+
+      // Añadir eventos después de insertar HTML
+      setTimeout(() => {
+        document.querySelectorAll(".item-palabra").forEach(el => {
+          el.onclick = function() {
+            this.style.backgroundColor = "#a5d6a7";
+            setTimeout(() => this.style.backgroundColor = "", 300);
+            reproducirAudio(this.dataset.audio);
+          };
+        });
+      }, 100);
+    }
+
+    // --- Actividad 5: Forma palabras ---
+    function actividadForma() {
+      const pares = [
+        { a: "pa", b: "pa", palabra: "papa", audio: "audios/p_papa.mp3" },
+        { a: "pa", b: "to", palabra: "pato", audio: "audios/p_pato.mp3" },
+        { a: "pe", b: "lo", palabra: "pelo", audio: "audios/p_pelo.mp3" },
+        { a: "pi", b: "la", palabra: "pila", audio: "audios/p_pila.mp3" }
+      ];
+
+      const todas = [];
+      pares.forEach(p => {
+        todas.push({ s: p.a, palabra: p.palabra, audio: p.audio });
+        todas.push({ s: p.b, palabra: p.palabra, audio: p.audio });
+      });
+      const mezcladas = [...todas].sort(() => Math.random() - 0.5);
+
+      let html = `<p>Selecciona dos sílabas para formar una palabra:</p>`;
+      html += `<div id="sintexto" style="margin: 20px;"></div>`;
+
+      mostrarActividad("Forma palabras con sílabas", html, "audios/p_instruccion_forma.mp3");
+
+      setTimeout(() => {
+        const cont = document.getElementById("sintexto");
+        let sel = [];
+        mezcladas.forEach(item => {
+          const btn = document.createElement("div");
+          btn.className = "sintexto";
+          btn.textContent = item.s;
+          btn.dataset.palabra = item.palabra;
+          btn.dataset.audio = item.audio;
+          btn.onclick = () => {
+            if (sel.length < 2 && !sel.includes(btn)) {
+              sel.push(btn);
+              btn.style.backgroundColor = "#a5d6a7";
+              if (sel.length === 2) {
+                if (sel[0].dataset.palabra === sel[1].dataset.palabra) {
+                  reproducirAudio(sel[0].dataset.audio);
+                  document.getElementById("feedback-actividad").textContent = 
+                    `¡Excelente! Has formado la palabra ${sel[0].dataset.palabra}.`;
+                  sel.forEach(b => b.classList.add("correcta"));
+                } else {
+                  reproducirAudio("audios/intentalo_otro.mp3");
+                  document.getElementById("feedback-actividad").textContent = "Esas sílabas no van juntas.";
+                  setTimeout(() => {
+                    sel.forEach(b => b.style.backgroundColor = "");
+                    sel = [];
+                  }, 1000);
+                }
+              }
+            }
+          };
+          cont.appendChild(btn);
+        });
+      }, 100);
+    }
+
+    // --- Actividad 6: Escribe oración ---
+    function actividadEscribe() {
+      const html = `
+        <p>Escribe lo que escuchas:</p>
+        <textarea id="input-oracion" placeholder="Escribe aquí..."></textarea>
+        <br>
+        <button class="boton" onclick="verificarOracion()">Verificar</button>
+      `;
+      mostrarActividad("Transcribe una oración", html, "audios/p_oracion_papa_pela_papa.mp3");
+    }
+
+    function verificarOracion() {
+      const input = document.getElementById("input-oracion").value.trim().toLowerCase();
+      const fb = document.getElementById("feedback-actividad");
+      if (input === "papá pela papa" || input === "papa pela papa") {
+        reproducirAudio("audios/bien_hecho.mp3");
+        fb.textContent = "¡Muy bien! Escribiste: Papá pela papa.";
+      } else {
+        reproducirAudio("audios/intentalo_otro.mp3");
+        fb.textContent = "Casi... inténtalo otra vez.";
+      }
+    }
+
+    // --- Actividad 7: Lee oración ---
+    function actividadLee() {
+      const html = `
+        <div style="font-size:1.8rem; margin:20px; line-height:2.2rem;">
+          <span class="palabra-audio" data-audio="audios/palabra_papa.mp3">Papá</span>
+          <span class="palabra-audio" data-audio="audios/palabra_pela.mp3">pela</span>
+          <span class="palabra-audio" data-audio="audios/palabra_papa.mp3">papa.</span>
+        </div>
+        <p>Presiona cada palabra para escucharla.</p>
+      `;
+      mostrarActividad("Lee una oración", html, "audios/p_instruccion_lee.mp3");
+
+      setTimeout(() => {
+        document.querySelectorAll(".palabra-audio").forEach(span => {
+          span.onclick = () => reproducirAudio(span.dataset.audio);
+        });
+      }, 100);
+    }
+
+    // --- Router de actividades ---
+    function iniciarActividad(tipo) {
+      try {
+        if (tipo === 'conoce') actividadConoce();
+        else if (tipo === 'sonido') actividadSonido();
+        else if (tipo === 'silabas') actividadSilabas();
+        else if (tipo === 'palabras') actividadPalabras();
+        else if (tipo === 'forma') actividadForma();
+        else if (tipo === 'escribe') actividadEscribe();
+        else if (tipo === 'lee') actividadLee();
+        else volverAlMenu();
+      } catch (e) {
+        console.error("Error al iniciar actividad:", e);
+        alert("Hubo un problema. Revisa la consola.");
+      }
+    }
+  </script>
+</body>
+</html>

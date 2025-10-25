@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LeeConmigo – Vocales</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    body {
+      background-color: #f0f9ff;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #2c3e50;
+      margin-bottom: 20px;
+    }
+    #actividad-container {
+      max-width: 800px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .opcion {
+      display: inline-block;
+      width: 80px;
+      height: 80px;
+      font-size: 2.5rem;
+      margin: 12px;
+      border: 3px solid #3498db;
+      border-radius: 16px;
+      cursor: pointer;
+      background: #ecf0f1;
+      line-height: 80px;
+      transition: all 0.2s;
+    }
+    .opcion:hover {
+      background: #d6eaf8;
+      transform: scale(1.05);
+    }
+    .pareja-seleccionada {
+      border-color: #27ae60;
+      background: #d5f5e3;
+    }
+    .correcta {
+      border-color: #2ecc71 !important;
+      background: #d5f5e3 !important;
+    }
+    .boton {
+      margin-top: 12px;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .boton:hover {
+      background: #2980b9;
+    }
+    .oculta {
+      display: none;
+    }
+    #feedback, #feedback-colorea, #feedback-busca {
+      margin-top: 20px;
+      font-size: 1.3rem;
+      min-height: 30px;
+      color: #2c3e50;
+    }
+
+    /* Estilo para "Canta las vocales" */
+    .vocal-boton {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 80px;
+      height: 80px;
+      border: 3px solid #3498db;
+      border-radius: 16px;
+      cursor: pointer;
+      background: #ecf0f1;
+      transition: all 0.2s;
+      margin: 12px;
+    }
+    .vocal-boton:hover {
+      background: #d6eaf8;
+      transform: scale(1.05);
+    }
+    .mayus {
+      font-weight: bold;
+      font-size: 2.2rem;
+    }
+    .minus {
+      font-weight: normal;
+      font-size: 1.4rem;
+      color: #7f8c8d;
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 Vocales</h1>
+  <div id="actividad-container">
+    <div id="menu-inicial">
+      <p>Selecciona una actividad:</p>
+      <br>
+      <button class="boton" onclick="iniciarActividad('parejas')">Encuentra su pareja</button><br><br>
+      <button class="boton" onclick="iniciarActividad('colorea')">Colorea y une</button><br><br>
+      <button class="boton" onclick="iniciarActividad('canta')">Canta las vocales</button><br><br>
+      <button class="boton" onclick="iniciarActividad('busca')">Busca la vocal escondida</button>
+    </div>
+
+    <!-- Actividad: Encuentra su pareja -->
+    <div id="actividad-parejas" class="oculta">
+      <h2>Encuentra su pareja</h2>
+      <div id="parejas-opciones"></div>
+      <div id="feedback"></div>
+      <br>
+      <button class="boton" onclick="volverAlMenu()">← Regresar al menú</button>
+    </div>
+
+    <!-- Actividad: Colorea y une (solo mayúsculas) -->
+    <div id="actividad-colorea" class="oculta">
+      <h2>Colorea y une</h2>
+      <p>Toca solo las vocales mayúsculas (A, E, I, O, U).</p>
+      <div id="colorea-opciones"></div>
+      <div id="feedback-colorea"></div>
+      <br>
+      <button class="boton" onclick="volverAlMenu()">← Regresar al menú</button>
+    </div>
+
+    <!-- Actividad: Canta las vocales -->
+    <div id="actividad-canta" class="oculta">
+      <h2>Canta las vocales</h2>
+      <p>Presiona cada vocal para escuchar su sonido.</p>
+      <div id="canta-opciones" style="display: flex; justify-content: center; flex-wrap: wrap;">
+        <div class="vocal-boton" onclick="reproducirSonido('a')">
+          <div class="mayus">A</div>
+          <div class="minus">a</div>
+        </div>
+        <div class="vocal-boton" onclick="reproducirSonido('e')">
+          <div class="mayus">E</div>
+          <div class="minus">e</div>
+        </div>
+        <div class="vocal-boton" onclick="reproducirSonido('i')">
+          <div class="mayus">I</div>
+          <div class="minus">i</div>
+        </div>
+        <div class="vocal-boton" onclick="reproducirSonido('o')">
+          <div class="mayus">O</div>
+          <div class="minus">o</div>
+        </div>
+        <div class="vocal-boton" onclick="reproducirSonido('u')">
+          <div class="mayus">U</div>
+          <div class="minus">u</div>
+        </div>
+      </div>
+      <br>
+      <button class="boton" onclick="reproducirCancion()">Reproducir canción completa</button>
+      <br><br>
+      <button class="boton" onclick="volverAlMenu()">← Regresar al menú</button>
+    </div>
+
+    <!-- Actividad: Busca la vocal escondida -->
+    <div id="actividad-busca" class="oculta">
+      <h2>Busca la vocal escondida</h2>
+      <p>Toca solo las vocales (A, E, I, O, U, a, e, i, o, u).</p>
+      <div id="busca-letras"></div>
+      <div id="feedback-busca"></div>
+      <br>
+      <button class="boton" onclick="volverAlMenu()">← Regresar al menú</button>
+    </div>
+  </div>
+
+  <script>
+    // --- Función genérica para reproducir audio ---
+    function reproducirAudio(ruta) {
+      if (!ruta) return;
+      const audio = new Audio(ruta);
+      audio.play().catch(e => console.log("Audio no disponible:", ruta));
+    }
+
+    // --- Actividad 1: Encuentra su pareja ---
+    const parejas = [
+      { mayus: "A", minus: "a", sonido: "audios/vocal_a.mp3" },
+      { mayus: "E", minus: "e", sonido: "audios/vocal_e.mp3" },
+      { mayus: "I", minus: "i", sonido: "audios/vocal_i.mp3" },
+      { mayus: "O", minus: "o", sonido: "audios/vocal_o.mp3" },
+      { mayus: "U", minus: "u", sonido: "audios/vocal_u.mp3" }
+    ];
+
+    let primeraSeleccion = null;
+    let parejasCompletadas = 0;
+
+    function iniciarActividadParejas() {
+      document.getElementById("menu-inicial").classList.add("oculta");
+      document.getElementById("actividad-parejas").classList.remove("oculta");
+      
+      const contenedor = document.getElementById("parejas-opciones");
+      contenedor.innerHTML = "";
+      primeraSeleccion = null;
+      parejasCompletadas = 0;
+
+      const todas = [];
+      parejas.forEach(p => {
+        todas.push({ tipo: 'mayus', valor: p.mayus, pareja: p.minus, sonido: p.sonido });
+        todas.push({ tipo: 'minus', valor: p.minus, pareja: p.mayus, sonido: p.sonido });
+      });
+
+      const mezcladas = [...todas].sort(() => Math.random() - 0.5);
+
+      mezcladas.forEach(item => {
+        const btn = document.createElement("div");
+        btn.className = "opcion";
+        btn.textContent = item.valor;
+        btn.dataset.valor = item.valor;
+        btn.dataset.sonido = item.sonido;
+        btn.onclick = () => seleccionarPareja(btn);
+        contenedor.appendChild(btn);
+      });
+
+      reproducirAudio("audios/instruccion_parejas_vocales.mp3");
+    }
+
+    function seleccionarPareja(boton) {
+      if (boton.classList.contains("correcta")) return;
+
+      if (!primeraSeleccion) {
+        primeraSeleccion = boton;
+        boton.classList.add("pareja-seleccionada");
+      } else {
+        const segundaSeleccion = boton;
+        if (primeraSeleccion === segundaSeleccion) return;
+
+        const esPareja = 
+          primeraSeleccion.dataset.valor.toLowerCase() === segundaSeleccion.dataset.valor.toLowerCase();
+
+        if (esPareja) {
+          reproducirAudio(primeraSeleccion.dataset.sonido);
+          primeraSeleccion.classList.add("correcta");
+          segundaSeleccion.classList.add("correcta");
+          primeraSeleccion.classList.remove("pareja-seleccionada");
+          parejasCompletadas++;
+
+          if (parejasCompletadas === 5) {
+            document.getElementById("feedback").textContent = "¡Excelente! Encontraste todas las parejas.";
+          }
+        } else {
+          reproducirAudio("audios/intentalo_otro.mp3");
+
+          // Aplicar error visual fugaz
+          primeraSeleccion.style.borderColor = "#e74c3c";
+          primeraSeleccion.style.backgroundColor = "#fadbd8";
+          segundaSeleccion.style.borderColor = "#e74c3c";
+          segundaSeleccion.style.backgroundColor = "#fadbd8";
+
+          setTimeout(() => {
+            // Restaurar completamente
+            primeraSeleccion.style.borderColor = "";
+            primeraSeleccion.style.backgroundColor = "";
+            segundaSeleccion.style.borderColor = "";
+            segundaSeleccion.style.backgroundColor = "";
+            primeraSeleccion.classList.remove("pareja-seleccionada");
+          }, 600);
+        }
+        primeraSeleccion = null;
+      }
+    }
+
+    // --- Actividad 2: Colorea y une (solo mayúsculas) ---
+    function iniciarActividadColorea() {
+      document.getElementById("menu-inicial").classList.add("oculta");
+      document.getElementById("actividad-colorea").classList.remove("oculta");
+      
+      const contenedor = document.getElementById("colorea-opciones");
+      contenedor.innerHTML = "";
+      document.getElementById("feedback-colorea").textContent = "";
+
+      const vocalesMayus = ["A", "E", "I", "O", "U"];
+      const vocalesMinus = ["a", "e", "i", "o", "u"];
+      const consonantes = ["B", "C", "D", "F", "G", "H", "J", "K", "L", "M"];
+      const todas = [...vocalesMayus, ...vocalesMinus, ...consonantes.slice(0, 5)];
+      const mezcladas = [...todas].sort(() => Math.random() - 0.5);
+
+      let mayusculasEncontradas = 0;
+
+      mezcladas.forEach(letra => {
+        const btn = document.createElement("div");
+        btn.className = "opcion";
+        btn.textContent = letra;
+        btn.dataset.letra = letra;
+        btn.dataset.esMayuscula = vocalesMayus.includes(letra) ? "si" : "no";
+        btn.onclick = () => {
+          if (btn.classList.contains("correcta")) return;
+
+          if (btn.dataset.esMayuscula === "si") {
+            btn.style.backgroundColor = "#ff9999";
+            btn.style.borderColor = "#e74c3c";
+            btn.classList.add("correcta");
+            reproducirAudio(`audios/vocal_${letra.toLowerCase()}.mp3`);
+            mayusculasEncontradas++;
+
+            if (mayusculasEncontradas === 5) {
+              document.getElementById("feedback-colorea").textContent = "¡Muy bien! Coloreaste todas las mayúsculas.";
+            }
+          } else {
+            btn.style.backgroundColor = "#ddd";
+            reproducirAudio("audios/intentalo_otro.mp3");
+            setTimeout(() => {
+              btn.style.backgroundColor = "";
+            }, 600);
+          }
+        };
+        contenedor.appendChild(btn);
+      });
+
+      reproducirAudio("audios/instruccion_colorea_vocales.mp3");
+    }
+
+    // --- Actividad 3: Canta las vocales ---
+    function iniciarActividadCanta() {
+      document.getElementById("menu-inicial").classList.add("oculta");
+      document.getElementById("actividad-canta").classList.remove("oculta");
+      reproducirAudio("audios/instruccion_canta_vocales.mp3");
+    }
+
+    function reproducirSonido(vocal) {
+      reproducirAudio(`audios/vocal_${vocal}.mp3`);
+    }
+
+    function reproducirCancion() {
+      const vocales = ["a", "e", "i", "o", "u"];
+      let i = 0;
+      const playNext = () => {
+        if (i < vocales.length) {
+          reproducirAudio(`audios/vocal_${vocales[i]}.mp3`);
+          i++;
+          setTimeout(playNext, 1200);
+        }
+      };
+      playNext();
+    }
+
+    // --- Actividad 4: Busca la vocal escondida ---
+    function iniciarActividadBusca() {
+      document.getElementById("menu-inicial").classList.add("oculta");
+      document.getElementById("actividad-busca").classList.remove("oculta");
+
+      const contenedor = document.getElementById("busca-letras");
+      contenedor.innerHTML = "";
+
+      const vocales = ["A", "E", "I", "O", "U", "a", "e", "i", "o", "u"];
+      const consonantes = ["B", "C", "D", "F", "G", "H", "J", "K", "L", "M", "N", "P", "Q", "R", "S", "T", "V", "W", "X", "Y", "Z", "b", "c", "d", "f"];
+      const mezcla = [...vocales, ...consonantes.slice(0, 10)].sort(() => Math.random() - 0.5);
+
+      let aciertos = 0;
+      const totalVocales = vocales.length;
+
+      mezcla.forEach(letra => {
+        const btn = document.createElement("div");
+        btn.className = "opcion";
+        btn.textContent = letra;
+        btn.dataset.esVocal = vocales.includes(letra) ? "si" : "no";
+        btn.onclick = () => {
+          if (btn.classList.contains("correcta")) return;
+
+          if (btn.dataset.esVocal === "si") {
+            btn.classList.add("correcta");
+            reproducirAudio(`audios/vocal_${letra.toLowerCase()}.mp3`);
+            aciertos++;
+            if (aciertos === totalVocales) {
+              document.getElementById("feedback-busca").textContent = "¡Encontraste todas las vocales!";
+            }
+          } else {
+            btn.style.backgroundColor = "#ddd";
+            reproducirAudio("audios/intentalo_otro.mp3");
+            setTimeout(() => {
+              btn.style.backgroundColor = "";
+            }, 600);
+          }
+        };
+        contenedor.appendChild(btn);
+      });
+
+      reproducirAudio("audios/instruccion_busca_vocales.mp3");
+    }
+
+    // --- Gestión de actividades ---
+    function iniciarActividad(tipo) {
+      if (tipo === "parejas") iniciarActividadParejas();
+      else if (tipo === "colorea") iniciarActividadColorea();
+      else if (tipo === "canta") iniciarActividadCanta();
+      else if (tipo === "busca") iniciarActividadBusca();
+    }
+
+    // --- Función para regresar al menú ---
+    function volverAlMenu() {
+      document.querySelectorAll("#actividad-container > div").forEach(div => {
+        div.classList.add("oculta");
+      });
+      document.getElementById("menu-inicial").classList.remove("oculta");
+    }
+  </script>
+</body>
+</html>

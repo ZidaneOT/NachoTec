@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>NachoTec – Lee Conmigo - Mapa de Empatía</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    body {
+      background-color: #f0f8ff; /* Azul claro suave */
+      color: #333;
+      padding: 20px;
+      line-height: 1.6;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #4CAF50, #8BC34A);
+      color: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    header h1 {
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    header p {
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+    header .subtitulo {
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+    header .fecha {
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+    .carrusel-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      padding: 20px 0;
+    }
+    .carrusel {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+      width: 100%;
+    }
+    .tarjeta {
+      min-width: 100%;
+      padding: 30px;
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+      margin: 0 15px;
+      text-align: left;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tarjeta h2 {
+      font-size: 1.8rem;
+      color: #2e7d32;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .tarjeta h2 i {
+      font-size: 1.5rem;
+    }
+    .tarjeta p {
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .audio-boton {
+      background: #e8f5e9;
+      padding: 15px;
+      border-radius: 12px;
+      border-left: 5px solid #4CAF50;
+      margin-top: 15px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.3s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .audio-boton:hover {
+      background: #c8e6c9;
+      transform: scale(1.02);
+    }
+    .audio-boton:active {
+      transform: scale(0.98);
+    }
+    .controles {
+      display: flex;
+      justify-content: space-between;
+      max-width: 800px;
+      margin: 30px auto;
+    }
+    .boton {
+      padding: 15px 25px;
+      font-size: 1.2rem;
+      background: #2196F3;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .boton:hover {
+      background: #1976D2;
+      transform: translateY(-3px);
+    }
+    .boton:active {
+      transform: translateY(1px);
+    }
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background: #333;
+      color: white;
+      border-radius: 15px;
+      font-size: 0.9rem;
+    }
+    footer a {
+      color: #8BC34A;
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .tarjeta {
+        padding: 20px;
+        margin: 0 10px;
+      }
+      .tarjeta h2 {
+        font-size: 1.5rem;
+      }
+      .tarjeta p {
+        font-size: 1rem;
+      }
+      .audio-boton {
+        font-size: 1rem;
+        padding: 12px;
+      }
+      .controles {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .boton {
+        width: 100%;
+        padding: 12px;
+        font-size: 1.1rem;
+      }
+      header h1 {
+        font-size: 1.8rem;
+      }
+      header .subtitulo {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌟 NachoTec – Lee Conmigo</h1>
+    <p class="subtitulo">Mapa de Empatía: Docentes – Relación con los Padres de Familia</p>
+    <p class="fecha">24/10/2025</p>
+    <p>Docente: Fernando Cormane Tamayo</p>
+  </header>
+
+  <div class="carrusel-container">
+    <div class="carrusel" id="carrusel">
+      <!-- Tarjeta 1 -->
+      <div class="tarjeta">
+        <h2>🧠 Piensa y Siente</h2>
+        <p>Los docentes consideran que es importante mantener una buena relación con los padres de familia. Creen que resolver los conflictos antes de que se agraven es la mejor manera de evitar mayores problemas.</p>
+        <div class="audio-boton" onclick="reproducirAudio('audios/audio_mapa_1.mp3')">
+          🎧 Escuchar audio
+        </div>
+      </div>
+
+      <!-- Tarjeta 2 -->
+      <div class="tarjeta">
+        <h2>👀 Ve</h2>
+        <p>Observan alumnos de distintas etapas académicas. Notan que algunos padres no muestran interés en involucrarse con la escuela de sus hijos.</p>
+        <div class="audio-boton" onclick="reproducirAudio('audios/audio_mapa_2.mp3')">
+          🎧 Escuchar audio
+        </div>
+      </div>
+
+      <!-- Tarjeta 3 -->
+      <div class="tarjeta">
+        <h2>👂 Oye</h2>
+        <p>Escuchan las necesidades, inquietudes y preocupaciones de los padres de familia. Reciben buenos comentarios sobre su trabajo.</p>
+        <div class="audio-boton" onclick="reproducirAudio('audios/audio_mapa_3.mp3')">
+          🎧 Escuchar audio
+        </div>
+      </div>
+
+      <!-- Tarjeta 4 -->
+      <div class="tarjeta">
+        <h2>🗣️ Dice y Hace</h2>
+        <p>Hablan con los padres sobre sus métodos de enseñanza. Les expresan sus inquietudes sobre posibles problemas escolares. Son cariñosos y consentidores con los estudiantes más pequeños. Mantienen una actitud estricta con su manera de enseñar.</p>
+        <div class="audio-boton" onclick="reproducirAudio('audios/audio_mapa_4.mp3')">
+          🎧 Escuchar audio
+        </div>
+      </div>
+
+      <!-- Tarjeta 5 -->
+      <div class="tarjeta">
+        <h2>💔 Duele</h2>
+        <p>Les duele que los padres no estén de acuerdo con su forma de enseñar o que los consideren demasiado estrictos. Les afecta cuando los problemas con los padres repercuten en el desempeño de los alumnos. Les incomodan los padres entrometidos o poco interesados.</p>
+        <div class="audio-boton" onclick="reproducirAudio('audios/audio_mapa_5.mp3')">
+          🎧 Escuchar audio
+        </div>
+      </div>
+
+      <!-- Tarjeta 6 -->
+      <div class="tarjeta">
+        <h2>🌈 Aspira</h2>
+        <p>Desean mantener siempre una buena relación con los padres de familia. Aspiran a lograr un buen desempeño de sus estudiantes y comprobar que su método de enseñanza es efectivo.</p>
+        <div class="audio-boton" onclick="reproducirAudio('audios/audio_mapa_6.mp3')">
+          🎧 Escuchar audio
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="controles">
+    <button class="boton" id="anterior"><< Anterior</button>
+    <button class="boton" id="siguiente">Siguiente >></button>
+  </div>
+
+  <footer>
+    <p>© 2025 NachoTec – Lee Conmigo</p>
+    <p>Desarrollador: Zidane Ortiz Torres</p>
+    <p>Docente y creador de contenido: Fernando Cormane Tamayo</p>
+    <p><a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank">Licencia Creative Commons (CC BY-NC-SA)</a></p>
+  </footer>
+
+  <script>
+    // --- Función genérica para reproducir audio ---
+    function reproducirAudio(ruta) {
+      if (!ruta) return;
+      const audio = new Audio(ruta);
+      audio.play().catch(e => console.warn("Audio no disponible:", ruta));
+    }
+
+    // --- Estado del carrusel ---
+    let indiceActual = 0;
+    const carrusel = document.getElementById('carrusel');
+    const tarjetas = document.querySelectorAll('.tarjeta');
+    const totalTarjetas = tarjetas.length;
+    const botonAnterior = document.getElementById('anterior');
+    const botonSiguiente = document.getElementById('siguiente');
+
+    // --- Actualizar posición del carrusel ---
+    function actualizarCarrusel() {
+      carrusel.style.transform = `translateX(-${indiceActual * 100}%)`;
+      botonAnterior.disabled = (indiceActual === 0);
+      botonSiguiente.disabled = (indiceActual === totalTarjetas - 1);
+    }
+
+    // --- Eventos de navegación ---
+    botonAnterior.addEventListener('click', () => {
+      if (indiceActual > 0) {
+        indiceActual--;
+        actualizarCarrusel();
+      }
+    });
+
+    botonSiguiente.addEventListener('click', () => {
+      if (indiceActual < totalTarjetas - 1) {
+        indiceActual++;
+        actualizarCarrusel();
+      }
+    });
+
+    // --- Inicializar ---
+    actualizarCarrusel();
+  </script>
+</body>
+</html>
